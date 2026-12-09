@@ -19,7 +19,8 @@
     "format": "prettier --write .",
     "prepare": "husky",
     "sync:web-ui": "node ../scripts/sync-web-ui.mjs --from book",
-    "check:web-ui": "node ../scripts/sync-web-ui.mjs --check"
+    "check:web-ui": "node ../scripts/sync-web-ui.mjs --check",
+    "verify": "sh scripts/verify.sh"
   },
   "devDependencies": {
     "@types/react": "19.3.0",

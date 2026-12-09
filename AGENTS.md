@@ -35,6 +35,14 @@ highlight belongs to the signed-in reader alone.
 
 ## Versions
 
+**Every push runs the CI gate first** (2026-12-09): `.husky/pre-push` runs
+`scripts/verify.sh`, which mirrors `.github/workflows/ci.yml` — formatting,
+lint, typecheck, tests, the build and the critical `npm audit` (~8s); a push
+touching only Markdown runs the quick pass (formatting + audit), because a NEW
+critical advisory turns CI red with no code change. Change one, change the
+other. On Juan's Mac run `npx husky` once after cloning (`~/.npmrc` sets
+`ignore-scripts`, so `prepare` never installs the hooks).
+
 **Tags and GitHub Releases mark real product milestones — NEVER every push**
 (Juan, 2026-11-13). `package.json`'s `version` is the product's (`v1.0.0` at
 launch) and follows the same disciplined cadence as Sound Shaper and
