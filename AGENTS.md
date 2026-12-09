@@ -47,7 +47,9 @@ launch) and follows the same disciplined cadence as Sound Shaper and
   THAT commit (`git tag -m "vX.Y.Z" vX.Y.Z`), push `main` and the tag together,
   and create a GitHub Release with concise user-facing `•` bullets (`/release-notes`).
 - **Format — identical across the portfolio:** tag name `vX.Y.Z`; tag message
-  just `vX.Y.Z`; Release title `vX.Y.Z`.
+  just `vX.Y.Z`; Release title `vX.Y.Z`; body's first line `Web`, a blank
+  line, then `•` bullets. The tag and the Release are made the day the release
+  is pushed, never later (Juan, 2026-12-09).
 
 ## What a book is
 
