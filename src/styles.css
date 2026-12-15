@@ -26,8 +26,8 @@
   --track: rgb(120 120 128 / 0.36);
   --segment: rgb(105 105 111);
   --switch-on: #30d158;
-  --destructive: #ff453a;
-  --accent: rgb(10 132 255);
+  --destructive: #ff4245;
+  --accent: rgb(0 145 255);
   --empty-media: #2c2c2e;
   --edge-bg: rgb(8 8 8 / 0.95);
   --edge-line: rgb(255 255 255 / 0.16);
@@ -100,8 +100,8 @@
   --track: rgb(120 120 128 / 0.2);
   --segment: #fff;
   --switch-on: #34c759;
-  --destructive: #ff3b30;
-  --accent: rgb(0 122 255);
+  --destructive: #ff383c;
+  --accent: rgb(0 136 255);
   --empty-media: #e5e5ea;
   --edge-bg: rgb(232 232 238 / 0.96);
   --edge-line: rgb(0 0 0 / 0.14);
@@ -1649,18 +1649,19 @@ button {
 
 /* A one-row card is shorter than twice its corner, and there iOS draws a
    capsule: the curve has no room to ease, so it goes back to the plain arc. */
-.card:has(> .cell:only-child) {
+.card:has(> .cell:only-child:not(.banner, .textarea-cell)) {
   border-radius: 1.625rem;
   corner-shape: round;
 }
 
+/* iOS 26's grouped row, measured: 52 high, its content 20 in. */
 .cell {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 2.75rem;
-  padding: 0.375rem 1rem;
+  min-height: 3.25rem;
+  padding: 0.375rem 1.25rem;
 }
 
 /* iOS 26 insets a row's divider to the content on BOTH sides (measured: 1pt,
@@ -1673,8 +1674,8 @@ button {
   content: '';
   position: absolute;
   top: 0;
-  left: 1rem;
-  right: 1rem;
+  left: 1.25rem;
+  right: 1.25rem;
   height: 1px;
   background: var(--separator);
   pointer-events: none;
@@ -1763,7 +1764,7 @@ button {
   padding: 0.25rem 1.25rem 0.25rem 0;
   border: 0;
   outline: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18'%3E%3Cpath d='M2.5 6.5 6 3l3.5 3.5M2.5 11.5 6 15l3.5-3.5' fill='none' stroke='%230a84ff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18'%3E%3Cpath d='M2.5 6.5 6 3l3.5 3.5M2.5 11.5 6 15l3.5-3.5' fill='none' stroke='%230091ff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     right center / 0.6rem no-repeat;
   color: var(--accent);
   font: inherit;
@@ -1779,7 +1780,7 @@ button {
 }
 
 :root[data-theme='light'] .picker select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18'%3E%3Cpath d='M2.5 6.5 6 3l3.5 3.5M2.5 11.5 6 15l3.5-3.5' fill='none' stroke='%23007aff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18'%3E%3Cpath d='M2.5 6.5 6 3l3.5 3.5M2.5 11.5 6 15l3.5-3.5' fill='none' stroke='%230088ff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 .picker select:focus-visible {
@@ -1793,12 +1794,14 @@ button {
   color: var(--ink);
 }
 
+/* iOS 26's section header, measured: Headline in secondaryLabel, 27 under the
+   card above (a headerless card keeps the form's 35) and 9 over its own. */
 .section-head {
-  margin: 0 0 0.5rem 1rem;
+  margin: -0.5rem 0 0.5625rem 1.25rem;
   color: var(--muted);
-  font-size: 0.8125rem;
-  line-height: 1.125rem;
-  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  font-weight: 600;
 }
 
 .section-head.split {
@@ -1806,13 +1809,16 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-right: 1rem;
+  margin-right: 1.25rem;
+}
+.form > :first-child > .section-head {
+  margin-top: 0;
 }
 
 .section-head .text-action {
-  font-size: 0.8125rem;
-  line-height: 1.125rem;
-  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  font-weight: 400;
 }
 
 .head-value {
@@ -1821,10 +1827,10 @@ button {
 }
 
 .section-foot {
-  margin: 0.375rem 1rem 0;
+  margin: 0.4375rem 1.25rem 0;
   color: var(--muted);
   font-size: 0.8125rem;
-  line-height: 1.4;
+  line-height: 1.125rem;
 }
 
 /* Segmented picker */
@@ -1845,7 +1851,7 @@ button {
   border-radius: 999px;
   background-color: transparent;
   box-shadow: 0 1px 4px rgb(0 0 0 / 0);
-  color: var(--ink-2);
+  color: var(--ink);
   font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;
@@ -4551,7 +4557,7 @@ button {
 .reader-toc-card .toc-row {
   height: 2.5rem;
   min-height: 2.5rem;
-  padding: 0 1rem;
+  padding: 0 1.25rem;
   box-sizing: border-box;
 }
 
@@ -5486,7 +5492,7 @@ button {
   justify-content: flex-start;
   gap: 0.5rem;
   width: 100%;
-  padding-block: 0.75rem;
+  padding-block: 0.9375rem;
   border: 0;
   background: none;
   text-align: start;
@@ -5641,8 +5647,8 @@ button {
 
 .trophy-row {
   justify-content: flex-start;
-  min-height: 3.75rem;
-  padding-block: 0.5rem;
+  min-height: 4.5625rem;
+  padding-block: 0.90625rem;
 }
 
 .trophy-glyph {
