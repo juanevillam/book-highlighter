@@ -3,7 +3,7 @@
 > **WEB ONLY (Juan, 2026-11-10).** Book Highlighter is a 100% web and
 > installable offline-first PWA product — it has no native mobile app. It runs
 > at https://bookhighlighter.juanevillam.com, deployed on Cloudflare Pages
-> (`bookhighlighter`).
+> (`bookhighlighter`) by every push to `main`.
 
 A **personal reader for the book summaries and highlights Juan captures from his
 physical books** — not an e-book store and not a cloud AI product. You add a
